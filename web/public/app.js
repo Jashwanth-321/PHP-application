@@ -19,11 +19,15 @@ function renderMenu(items) {
     const card = document.createElement('div');
     card.className = 'menu-card';
     card.innerHTML = `
+      <img class="menu-img" alt="">
       <span class="category"></span>
       <strong></strong>
       <span class="description"></span>
       <span class="price"></span>
       <button type="button">Add</button>`;
+    const img = card.querySelector('.menu-img');
+    img.src = item.image_url;
+    img.alt = item.name;
     card.querySelector('.category').textContent = item.category;
     card.querySelector('strong').textContent = item.name;
     card.querySelector('.description').textContent = item.description || '';

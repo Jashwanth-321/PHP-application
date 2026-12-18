@@ -56,7 +56,7 @@ try {
 
     if ($method === 'GET' && $path === '/menu') {
         $rows = db()->query(
-            'SELECT id, name, category, description, price_cents::int AS price_cents
+            'SELECT id, name, category, description, price_cents::int AS price_cents, image_url
              FROM menu_items WHERE available ORDER BY category, name'
         )->fetchAll();
         respond(200, $rows);

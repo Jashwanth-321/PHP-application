@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS order_items (
     unit_price_cents    INTEGER NOT NULL CHECK (unit_price_cents >= 0)
 );
 
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS image_url VARCHAR(255);
+
 INSERT INTO menu_items (name, category, description, price_cents) VALUES
     ('Espresso',          'Coffee',  'Double shot, rich and bold',       250),
     ('Cappuccino',        'Coffee',  'Espresso with steamed milk foam',  350),
@@ -34,3 +36,15 @@ INSERT INTO menu_items (name, category, description, price_cents) VALUES
     ('Chocolate Muffin',  'Bakery',  'Dark chocolate chunks',            260),
     ('Veg Sandwich',      'Snacks',  'Grilled sandwich with veggies',    320),
     ('Cheesecake Slice',  'Dessert', 'New York style',                   420);
+
+-- Point each seeded item at its picture (also runs on existing databases)
+UPDATE menu_items SET image_url = '/images/menu/espresso.jpg'        WHERE name = 'Espresso';
+UPDATE menu_items SET image_url = '/images/menu/cappuccino.jpg'      WHERE name = 'Cappuccino';
+UPDATE menu_items SET image_url = '/images/menu/latte.jpg'           WHERE name = 'Latte';
+UPDATE menu_items SET image_url = '/images/menu/cold-brew.jpg'       WHERE name = 'Cold Brew';
+UPDATE menu_items SET image_url = '/images/menu/masala-chai.jpg'     WHERE name = 'Masala Chai';
+UPDATE menu_items SET image_url = '/images/menu/green-tea.jpg'       WHERE name = 'Green Tea';
+UPDATE menu_items SET image_url = '/images/menu/croissant.jpg'       WHERE name = 'Croissant';
+UPDATE menu_items SET image_url = '/images/menu/chocolate-muffin.jpg' WHERE name = 'Chocolate Muffin';
+UPDATE menu_items SET image_url = '/images/menu/veg-sandwich.jpg'    WHERE name = 'Veg Sandwich';
+UPDATE menu_items SET image_url = '/images/menu/cheesecake-slice.jpg' WHERE name = 'Cheesecake Slice';
