@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean &amp; Leaf Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bean &amp; Leaf Cafe</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Menu</h2>
+      <div id="menu" class="menu-grid">Loading menu...</div>
+    </section>
+
+    <aside class="cart">
+      <h2>Your Order</h2>
+      <form id="order-form">
+        <input id="customer" type="text" placeholder="Your name" maxlength="100" required>
+        <ul id="cart-items"></ul>
+        <p class="total">Total: <span id="cart-total">₹0</span></p>
+        <button type="submit" id="place-order" disabled>Place Order</button>
+      </form>
+      <p id="message" role="status"></p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
