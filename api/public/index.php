@@ -29,9 +29,25 @@ function db(): PDO
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]);
+
+        ensureMenuImages($pdo);
     }
 
     return $pdo;
+}
+
+/**
+ * Existing databases skip db/init.sql (it only runs on a fresh volume),
+ * so add the image column and fill it in here. Safe to run repeatedly.
+ */
+function ensureMenuImages(PDO $pdo): void
+{
+    $pdo->exec('ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS image_url VARCHAR(255)');
+    $pdo->exec(
+        "UPDATE menu_items
+         SET image_url = '/images/menu/' || regexp_replace(lower(name), '[^a-z]+', '-', 'g') || '.jpg'
+         WHERE image_url IS NULL"
+    );
 }
 
 function respond(int $status, mixed $data): never
